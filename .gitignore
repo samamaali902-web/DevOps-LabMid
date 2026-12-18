@@ -3,3 +3,12 @@ __pycache__/
 *.pyc
 *.db
 .pytest_cache/
+
+# Secrets
+.env
+
+# Generated test reports
+pytest-report.json
+test-report.json
+passing-report.json
+failed-report.json

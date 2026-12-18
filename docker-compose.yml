@@ -1,0 +1,41 @@
+﻿services:
+  jenkins-controller:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: fa23-bai-024-jenkins-controller
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - fa23-bai-024-jenkins-home:/var/jenkins_home
+    networks:
+      - fa23-bai-024-jenkins-network
+    cpus: 2.0
+    mem_limit: 3g
+
+  jenkins-agent:
+    image: jenkins/inbound-agent:jdk21
+    container_name: fa23-bai-024-jenkins-agent
+    restart: unless-stopped
+    environment:
+      JENKINS_URL: http://jenkins-controller:8080/
+      JENKINS_AGENT_NAME: fa23-bai-024-linux
+      JENKINS_SECRET: ${JENKINS_AGENT_SECRET}
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+    volumes:
+      - fa23-bai-024-agent-workspace:/home/jenkins/agent
+    networks:
+      - fa23-bai-024-jenkins-network
+    depends_on:
+      - jenkins-controller
+    cpus: 2.0
+    mem_limit: 2g
+
+volumes:
+  fa23-bai-024-jenkins-home:
+    external: true
+  fa23-bai-024-agent-workspace:
+
+networks:
+  fa23-bai-024-jenkins-network:
+    name: fa23-bai-024-jenkins-network
