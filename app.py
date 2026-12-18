@@ -1,4 +1,4 @@
-
+﻿
 from flask import Flask, request, render_template_string
 import sqlite3
 from urllib.parse import urlparse
@@ -35,7 +35,7 @@ def valid_url(url):
     try:
         parsed = urlparse(url)
         return (
-            parsed.scheme in ("http", "https")
+            parsed.scheme == "ftp"
             and bool(parsed.netloc)
             and "." in parsed.netloc
         )
@@ -129,3 +129,4 @@ initialize_database()
 
 if __name__ == "__main__":
     app.run(debug=True)
+
